@@ -52,9 +52,9 @@ function CopyButton({ text, label = 'Copy', className = '' }: { text: string; la
 function Code({ label, children }: { label?: string; children: string }) {
   return (
     <div className="overflow-hidden rounded-xl bg-stone-900">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-1.5">
+      <div className="flex items-center justify-between border-b border-stone-200 px-4 py-1.5">
         <span className="font-mono text-xs text-stone-400">{label}</span>
-        <CopyButton text={children} className={`${SMALL_BUTTON} text-stone-300 hover:bg-white/10 hover:text-white`} />
+        <CopyButton text={children} className={`${SMALL_BUTTON} text-stone-500 hover:bg-stone-100 hover:text-ink`} />
       </div>
       <code className="code rounded-none">{children}</code>
     </div>

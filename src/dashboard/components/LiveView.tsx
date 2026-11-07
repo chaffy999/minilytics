@@ -7,6 +7,7 @@ import { useDash } from '../lib/context';
 import { countryName, flag, fmtAgo } from '../lib/format';
 import { playPayment, playVisitor, unlockAudio } from '../lib/sounds';
 import { DeviceIcon, Favicon, Flag, SourceIcon } from './Icons';
+import { chart } from '../theme';
 
 interface LiveVisitor {
   visitor_id: string;
@@ -85,7 +86,7 @@ function markerElement(v: LiveVisitor, onClick: () => void): HTMLElement {
   const el = document.createElement('button');
   el.className = 'ml-live-bubble';
   el.title = `${displayName(v.visitor_id, v.name, v.email)}${v.city ? ` · ${v.city}` : ''}`;
-  el.style.cssText = `width:44px;height:44px;border-radius:9999px;background:${p.color};border:3px solid ${v.spent > 0 ? '#e07b5f' : '#fff'};
+  el.style.cssText = `width:44px;height:44px;border-radius:9999px;background:${p.color};border:3px solid ${v.spent > 0 ? chart.revenue : '#fff'};
     box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0;overflow:hidden;cursor:pointer;
     transition:transform .2s;`;
   const img = document.createElement('img');
@@ -278,9 +279,9 @@ export default function LiveView({ onClose }: { onClose: () => void }) {
   );
 
   const dark = style === 'dark';
-  const panel = dark ? 'bg-stone-900/85 text-stone-100 border-white/10' : 'bg-white/90 text-ink border-stone-200';
+  const panel = dark ? 'bg-stone-900/85 text-ink border-stone-200' : 'bg-white/90 text-ink border-stone-200';
   const muted = dark ? 'text-stone-400' : 'text-stone-500';
-  const btn = `rounded-lg p-1.5 transition ${dark ? 'hover:bg-white/10' : 'hover:bg-stone-100'}`;
+  const btn = `rounded-lg p-1.5 transition ${'hover:bg-stone-100'}`;
 
   return (
     <div ref={rootRef} className="fixed inset-0 z-50 bg-[#070b1a]">
@@ -355,8 +356,8 @@ export default function LiveView({ onClose }: { onClose: () => void }) {
               key={f.id}
               onClick={() => focus(f)}
               className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug ${
-                dark ? 'hover:bg-white/10' : 'hover:bg-stone-100'
-              } ${f.visitor_id && f.visitor_id === highlight ? (dark ? 'bg-white/10' : 'bg-stone-100') : ''}`}
+                'hover:bg-stone-100'
+              } ${f.visitor_id && f.visitor_id === highlight ? 'bg-stone-100' : ''}`}
             >
               <span className="mt-0.5 shrink-0">{f.type === 'payment' ? '💳' : f.type === 'refund' ? '↩️' : f.type === 'goal' ? '🎯' : '👁'}</span>
               <span className="min-w-0">

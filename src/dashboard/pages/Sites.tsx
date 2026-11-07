@@ -10,6 +10,7 @@ import { api, type Site, type SiteSpark } from '../lib/api';
 import { fmtMoney, fmtNumber } from '../lib/format';
 import { usePref } from '../lib/prefs';
 import { useApi } from '../lib/useApi';
+import { chart } from '../theme';
 
 const PERIODS = [
   { value: '24h', label: '24h' },
@@ -158,14 +159,14 @@ function Sparkline({ series }: { series?: { visitors: number; revenue: number }[
         <ComposedChart data={series} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8dbdf0" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#8dbdf0" stopOpacity={0} />
+              <stop offset="0%" stopColor={chart.visitors} stopOpacity={0.35} />
+              <stop offset="100%" stopColor={chart.visitors} stopOpacity={0} />
             </linearGradient>
           </defs>
           <YAxis yAxisId="v" hide domain={[0, 'dataMax']} />
           <YAxis yAxisId="r" hide domain={[0, 'dataMax']} />
-          <Bar yAxisId="r" dataKey="revenue" fill="#e07b5f" radius={[2, 2, 0, 0]} maxBarSize={6} isAnimationActive={false} />
-          <Area yAxisId="v" type="monotone" dataKey="visitors" stroke="#8dbdf0" strokeWidth={2} fill="url(#spark-fill)" isAnimationActive={false} />
+          <Bar yAxisId="r" dataKey="revenue" fill={chart.revenue} radius={[2, 2, 0, 0]} maxBarSize={6} isAnimationActive={false} />
+          <Area yAxisId="v" type="monotone" dataKey="visitors" stroke={chart.visitors} strokeWidth={2} fill="url(#spark-fill)" isAnimationActive={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
