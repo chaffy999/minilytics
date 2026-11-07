@@ -37,7 +37,17 @@ function granularitiesForSpan(span: number): Granularity[] {
   return ['month'];
 }
 
-export function Dropdown({ button, children, align = 'left' }: { button: ReactNode; children: (close: () => void) => ReactNode; align?: 'left' | 'right' }) {
+export function Dropdown({
+  button,
+  children,
+  align = 'left',
+  className = '',
+}: {
+  button: ReactNode;
+  children: (close: () => void) => ReactNode;
+  align?: 'left' | 'right';
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -47,8 +57,8 @@ export function Dropdown({ button, children, align = 'left' }: { button: ReactNo
     return () => document.removeEventListener('mousedown', on);
   }, [open]);
   return (
-    <div className="relative flex" ref={ref}>
-      <div className="flex" onClick={() => setOpen((o) => !o)}>
+    <div className={`relative flex ${className}`} ref={ref}>
+      <div className="flex flex-1" onClick={() => setOpen((o) => !o)}>
         {button}
       </div>
       {open && (
@@ -118,9 +128,9 @@ export function Toolbar({
       <BackButton to="/" label="" className="btn h-11 w-11 justify-center px-0" />
       <Dropdown
         button={
-          <button className="btn h-11 px-4 text-base">
+          <button className="btn h-11 px-3 text-base sm:px-4">
             <Favicon domain={site.domain} size={22} />
-            <span className="max-w-[180px] truncate font-semibold">{site.name}</span>
+            <span className="max-w-[140px] truncate font-semibold sm:max-w-[180px]">{site.name}</span>
             <Chevron />
           </button>
         }
@@ -152,14 +162,15 @@ export function Toolbar({
         )}
       </Dropdown>
 
-      <div className="flex h-11 items-stretch rounded-xl border border-stone-200 bg-white shadow-card">
+      <div className="order-last flex h-11 flex-1 items-stretch rounded-xl border border-stone-200 bg-white shadow-card sm:order-none sm:flex-none">
         <button className="rounded-l-xl px-3 text-xl text-stone-500 hover:bg-stone-50" onClick={() => shift(-1)} aria-label="Previous period">
           ‹
         </button>
         <Dropdown
+          className="min-w-0 flex-1"
           button={
-            <button className="flex h-full items-center gap-2 border-x border-stone-200 px-4 text-base font-medium hover:bg-stone-50">
-              {label} <Chevron />
+            <button className="flex h-full min-w-0 flex-1 items-center justify-center gap-2 border-x border-stone-200 px-3 text-base font-medium hover:bg-stone-50 sm:px-4">
+              <span className="truncate">{label}</span> <Chevron />
             </button>
           }
         >
@@ -206,8 +217,10 @@ export function Toolbar({
       </div>
 
       <Dropdown
+        className="order-last sm:order-none"
+        align="right"
         button={
-          <button className="btn h-11 px-4 text-base">
+          <button className="btn h-11 px-3 text-base sm:px-4">
             {GRANULARITIES.find((g) => g.value === currentGranularity)?.label ?? 'Daily'} <Chevron />
           </button>
         }
@@ -228,8 +241,8 @@ export function Toolbar({
         }
       </Dropdown>
 
-      <button className="btn h-11 px-4 text-base" onClick={onLive} title="Live map (M)">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" /> Live
+      <button className="btn ml-auto h-11 w-11 px-0 text-base sm:ml-0 sm:w-auto sm:px-4" onClick={onLive} title="Live map (M)" aria-label="Live map">
+        <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" /> <span className="hidden sm:inline">Live</span>
       </button>
 
       <button className="btn h-11 w-11 px-0" onClick={onRefresh} aria-label="Refresh">
