@@ -40,33 +40,35 @@ export function OverviewCard({ data, onLive }: { data: Overview | null; onLive: 
   const g = data?.range.granularity ?? 'day';
 
   return (
-    <div className="card overflow-hidden">
-      <div className="grid grid-cols-2 border-b border-stone-100 sm:grid-cols-4 lg:grid-cols-7">
+    <div className="card overflow-hidden border border-zinc-200/80 shadow-sm">
+      <div className="grid grid-cols-2 divide-y divide-zinc-100 border-b border-zinc-100 sm:grid-cols-4 sm:divide-y-0 lg:grid-cols-7 lg:divide-x lg:divide-zinc-100">
         {kpis.map((k) => (
           <button
             key={k.key}
-            className={`border-stone-100 px-5 py-4 text-left lg:border-r ${k.metric ? 'hover:bg-stone-50' : 'cursor-default'}`}
+            className={`p-4 text-left transition-colors ${k.metric ? 'hover:bg-zinc-50/80' : 'cursor-default'}`}
             onClick={() => k.metric && setHidden((h) => ({ ...h, [k.metric!]: !h[k.metric!] }))}
             title={k.metric ? 'Show/hide on chart' : undefined}
           >
-            <div className="flex items-center gap-1.5 text-sm text-stone-500">
-              {k.dot && <span className={`h-2.5 w-2.5 rounded-sm ${k.dot} ${hidden[k.metric!] ? 'opacity-25' : ''}`} />}
+            <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500">
+              {k.dot && <span className={`h-2 w-2 rounded-full ${k.dot} ${hidden[k.metric!] ? 'opacity-25' : ''}`} />}
               {k.label}
             </div>
-            <div className="mt-1 text-[28px] font-semibold leading-tight tracking-tight">{k.value}</div>
-            <Change cur={c![k.key as keyof Kpis]} prev={p![k.key as keyof Kpis]} invert={k.invert} />
+            <div className="mt-1 text-2xl font-bold tracking-tight text-zinc-900">{k.value}</div>
+            <div className="mt-0.5">
+              <Change cur={c![k.key as keyof Kpis]} prev={p![k.key as keyof Kpis]} invert={k.invert} />
+            </div>
           </button>
         ))}
         {data && (
-          <button className="px-5 py-4 text-left hover:bg-stone-50" onClick={onLive} title="Open the live map (M)">
-            <div className="flex items-center gap-1.5 text-sm text-stone-500">
-              Online <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
+          <button className="p-4 text-left transition-colors hover:bg-zinc-50/80" onClick={onLive} title="Open the live map (M)">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500">
+              Online <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
             </div>
-            <div className="mt-1 text-[28px] font-semibold leading-tight">{data.online}</div>
-            <div className="text-xs text-stone-400">View on map →</div>
+            <div className="mt-1 text-2xl font-bold tracking-tight text-zinc-900">{data.online}</div>
+            <div className="mt-0.5 text-xs font-medium text-indigo-600">View map →</div>
           </button>
         )}
-        {!data && <div className="col-span-full h-[98px] animate-pulse bg-stone-50" />}
+        {!data && <div className="col-span-full h-[98px] animate-pulse bg-zinc-50" />}
       </div>
 
       <div className="h-[340px] px-2 pb-3 pt-6 sm:px-4">
@@ -86,14 +88,14 @@ export function OverviewCard({ data, onLive }: { data: Overview | null; onLive: 
                 tick={{ fill: chart.tick, fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
-                minTickGap={24}
+                minTickGap={28}
               />
               <YAxis
                 yAxisId="v"
                 tick={{ fill: chart.tick, fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
-                width={44}
+                width={40}
                 allowDecimals={false}
                 tickFormatter={(v) => fmtNumber(v)}
               />
@@ -103,7 +105,7 @@ export function OverviewCard({ data, onLive }: { data: Overview | null; onLive: 
                 tick={{ fill: chart.tick, fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
-                width={56}
+                width={50}
                 tickFormatter={(v) => money(v, true)}
                 hide={hidden.revenue}
                 // Headroom keeps revenue bars in the lower part of the chart, under the visitors line.
@@ -115,12 +117,12 @@ export function OverviewCard({ data, onLive }: { data: Overview | null; onLive: 
                   if (!active || !payload?.length) return null;
                   const d = payload[0].payload as Overview['series'][0];
                   return (
-                    <div className="card min-w-[180px] px-4 py-3 text-sm">
-                      <div className="mb-2 font-medium">{bucketLabel(d.bucket, g, true)}</div>
-                      <Row color="bg-visitors" label="Visitors" value={fmtNumber(d.visitors)} />
-                      <Row color="bg-stone-300" label="Pageviews" value={fmtNumber(d.pageviews)} />
-                      <Row color="bg-revenue" label="Revenue" value={money(d.revenue)} />
-                      {d.payments > 0 && <Row color="bg-revenueSoft" label="Payments" value={String(d.payments)} />}
+                    <div className="card min-w-[180px] border border-zinc-200 bg-surface/95 px-3.5 py-2.5 text-xs shadow-lg backdrop-blur">
+                      <div className="mb-2 font-semibold text-zinc-900">{bucketLabel(d.bucket, g, true)}</div>
+                      <Row color="bg-indigo-500" label="Visitors" value={fmtNumber(d.visitors)} />
+                      <Row color="bg-zinc-300" label="Pageviews" value={fmtNumber(d.pageviews)} />
+                      <Row color="bg-emerald-500" label="Revenue" value={money(d.revenue)} />
+                      {d.payments > 0 && <Row color="bg-emerald-200" label="Payments" value={String(d.payments)} />}
                     </div>
                   );
                 }}

@@ -114,7 +114,7 @@ export default function LiveView({ onClose }: { onClose: () => void }) {
 
   const [data, setData] = useState<Realtime | null>(null);
   const [error, setError] = useState('');
-  const [style, setStyle] = useState<StyleName>(() => pref('ml_live_style', 'light'));
+  const [style, setStyle] = useState<StyleName>(() => pref('ml_live_style', document.documentElement.classList.contains('dark') ? 'dark' : 'light'));
   const [projection, setProjection] = useState<Projection>(() => pref('ml_live_projection', 'globe'));
   const [sound, setSound] = useState(() => pref<string>('ml_live_sound', 'off') === 'on');
   const soundRef = useRef(sound);
@@ -279,12 +279,12 @@ export default function LiveView({ onClose }: { onClose: () => void }) {
   );
 
   const dark = style === 'dark';
-  const panel = dark ? 'bg-stone-900/85 text-ink border-stone-200' : 'bg-white/90 text-ink border-stone-200';
+  const panel = dark ? 'bg-stone-900/85 text-stone-100 border-white/10' : 'bg-white/90 text-ink border-stone-200';
   const muted = dark ? 'text-stone-400' : 'text-stone-500';
-  const btn = `rounded-lg p-1.5 transition ${'hover:bg-stone-100'}`;
+  const btn = `rounded-lg p-1.5 transition ${dark ? 'hover:bg-white/10' : 'hover:bg-stone-100'}`;
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-50 bg-[#070b1a]">
+    <div ref={rootRef} className="keep-light fixed inset-0 z-50 bg-[#070b1a]">
       {/* MapLibre's CSS makes its container position:relative, so it gets its own full-size wrapper. */}
       <div className="absolute inset-0">
         <div ref={mapEl} className="h-full w-full" />
@@ -356,8 +356,8 @@ export default function LiveView({ onClose }: { onClose: () => void }) {
               key={f.id}
               onClick={() => focus(f)}
               className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug ${
-                'hover:bg-stone-100'
-              } ${f.visitor_id && f.visitor_id === highlight ? 'bg-stone-100' : ''}`}
+                dark ? 'hover:bg-white/10' : 'hover:bg-stone-100'
+              } ${f.visitor_id && f.visitor_id === highlight ? (dark ? 'bg-white/10' : 'bg-stone-100') : ''}`}
             >
               <span className="mt-0.5 shrink-0">{f.type === 'payment' ? '💳' : f.type === 'refund' ? '↩️' : f.type === 'goal' ? '🎯' : '👁'}</span>
               <span className="min-w-0">
