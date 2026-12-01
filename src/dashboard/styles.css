@@ -2,25 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Personal theme: CHAFFY LABS, dark only. Applied everywhere (light mode is not offered), so .dark changes nothing. */
-:root, .dark {
-  color-scheme: dark;
-  --paper: 14 15 14; --surface: 21 23 21; --ink: 242 242 240;
-  --visitors-soft: 35 38 35; --revenue-soft: 14 68 41;
-  --zinc-50: 27 29 27; --zinc-100: 33 36 33; --zinc-200: 42 45 42; --zinc-300: 58 61 57; --zinc-400: 107 110 105;
-  --zinc-500: 154 156 152; --zinc-600: 185 187 182; --zinc-700: 214 215 211; --zinc-800: 230 230 227; --zinc-900: 242 242 240;
-  --stone-50: 27 29 27; --stone-100: 33 36 33; --stone-200: 42 45 42; --stone-300: 58 61 57; --stone-400: 107 110 105;
-  --stone-500: 154 156 152; --stone-600: 185 187 182; --stone-700: 214 215 211; --stone-800: 230 230 227; --stone-900: 242 242 240;
-  --amber-50: 36 29 12; --amber-200: 77 61 20; --amber-700: 224 179 74; --amber-800: 235 196 99; --amber-900: 245 214 138;
-  --red-50: 42 21 20; --red-200: 92 40 38; --red-700: 255 157 150;
-  --emerald-50: 19 33 25; --emerald-100: 20 44 30; --emerald-200: 30 60 42; --emerald-800: 166 220 184;
-  --violet-50: 28 24 48; --violet-200: 59 50 102; --violet-700: 179 164 240;
-  --indigo-50: 35 38 35; --indigo-100: 42 45 42;
-  --sky-50: 12 40 60; --sky-700: 125 211 252;
-}
-
-/* Upstream's light values, kept only for .keep-light: parts with their own look (live map, code blocks, tooltips). */
-.keep-light, .code {
+/* Light values. .keep-light restores them inside dark mode, for parts with their own look (live map, code blocks). */
+:root, .keep-light, .code {
   --paper: 248 250 252; --surface: 255 255 255; --ink: 9 9 11;
   --visitors-soft: 224 231 255; --revenue-soft: 209 250 229;
   --zinc-50: 250 250 250; --zinc-100: 244 244 245; --zinc-200: 228 228 231; --zinc-300: 212 212 216; --zinc-400: 161 161 170;
@@ -34,9 +17,23 @@
   --indigo-50: 238 242 255; --indigo-100: 224 231 255;
   --sky-50: 240 249 255; --sky-700: 3 105 161;
 }
+.dark {
+  color-scheme: dark;
+  --paper: 9 9 11; --surface: 24 24 27; --ink: 244 244 245;
+  --visitors-soft: 40 44 90; --revenue-soft: 6 60 44;
+  --zinc-50: 32 32 36; --zinc-100: 39 39 42; --zinc-200: 52 52 58; --zinc-300: 70 70 78; --zinc-400: 113 113 122;
+  --zinc-500: 161 161 170; --zinc-600: 186 186 194; --zinc-700: 212 212 216; --zinc-800: 228 228 231; --zinc-900: 244 244 245;
+  --stone-50: 32 32 36; --stone-100: 39 39 42; --stone-200: 52 52 58; --stone-300: 70 70 78; --stone-400: 113 113 122;
+  --stone-500: 161 161 170; --stone-600: 186 186 194; --stone-700: 212 212 216; --stone-800: 228 228 231; --stone-900: 244 244 245;
+  --amber-50: 50 37 12; --amber-200: 99 70 18; --amber-700: 251 191 36; --amber-800: 252 211 77; --amber-900: 253 230 138;
+  --red-50: 60 20 20; --red-200: 110 36 36; --red-700: 252 165 165;
+  --emerald-50: 6 46 34; --emerald-100: 6 60 44; --emerald-200: 6 78 59; --emerald-800: 110 231 183;
+  --violet-50: 38 30 66; --violet-200: 76 60 130; --violet-700: 196 181 253;
+  --indigo-50: 30 33 70; --indigo-100: 40 44 90;
+  --sky-50: 12 40 60; --sky-700: 125 211 252;
+}
 
 html, body { background: rgb(var(--paper)); color: rgb(var(--ink)); }
-::selection { background: rgb(57 211 83 / 0.3); }
 body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum' 1; -webkit-font-smoothing: antialiased; }
 
 @layer components {

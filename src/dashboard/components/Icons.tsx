@@ -54,8 +54,6 @@ const CRAWLER_LOGOS: Readonly<Record<string, string>> = {
   Baiduspider: 'baidu-color.svg',
   YandexBot: 'yandex.svg',
 };
-/** Black single-colour logos: inverted to show on the personal theme's dark ground. */
-const MONO_LOGOS = new Set(['openai.svg', 'yandex.svg']);
 
 export function CrawlerIcon({ name, size = 22 }: { name: string; size?: number }) {
   const logo = Object.hasOwn(CRAWLER_LOGOS, name) ? CRAWLER_LOGOS[name] : undefined;
@@ -65,7 +63,7 @@ export function CrawlerIcon({ name, size = 22 }: { name: string; size?: number }
       style={{ width: size, height: size, fontSize: size * 0.7 }}>{name.slice(0, 2)}</span>;
   }
   return <img src={`/crawlers/${logo}`} width={size} height={size} alt=""
-    className={`shrink-0 object-contain ${MONO_LOGOS.has(logo) ? 'invert' : ''}`} onError={() => setFailedLogo(logo)} />;
+    className="shrink-0 object-contain" onError={() => setFailedLogo(logo)} />;
 }
 
 const CHANNEL_EMOJI: Record<string, string> = {

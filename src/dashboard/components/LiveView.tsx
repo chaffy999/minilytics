@@ -7,7 +7,6 @@ import { useDash } from '../lib/context';
 import { countryName, flag, fmtAgo } from '../lib/format';
 import { playPayment, playVisitor, unlockAudio } from '../lib/sounds';
 import { DeviceIcon, Favicon, Flag, SourceIcon } from './Icons';
-import { chart } from '../theme';
 
 interface LiveVisitor {
   visitor_id: string;
@@ -86,7 +85,7 @@ function markerElement(v: LiveVisitor, onClick: () => void): HTMLElement {
   const el = document.createElement('button');
   el.className = 'ml-live-bubble';
   el.title = `${displayName(v.visitor_id, v.name, v.email)}${v.city ? ` · ${v.city}` : ''}`;
-  el.style.cssText = `width:44px;height:44px;border-radius:9999px;background:${p.color};border:3px solid ${v.spent > 0 ? chart.revenue : '#fff'};
+  el.style.cssText = `width:44px;height:44px;border-radius:9999px;background:${p.color};border:3px solid ${v.spent > 0 ? '#e07b5f' : '#fff'};
     box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0;overflow:hidden;cursor:pointer;
     transition:transform .2s;`;
   const img = document.createElement('img');

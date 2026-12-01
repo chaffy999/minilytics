@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { navigate } from '../App';
 import type { Overview, Query, Site } from '../lib/api';
+import { ThemeToggle } from './ThemeToggle';
 import { dayInTz } from '../lib/format';
 import { BackButton } from './BackButton';
 import { Favicon } from './Icons';
@@ -239,7 +240,7 @@ export function Toolbar({
       </div>
 
       <button className={`btn h-9 px-3 text-xs font-medium text-zinc-700 ${secondary}`} onClick={onLive} title="Live map (M)">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" /> Live
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> Live
       </button>
 
       <button className={`btn h-9 w-9 px-0 text-zinc-600 ${secondary}`} onClick={onRefresh} aria-label="Refresh">
@@ -249,6 +250,7 @@ export function Toolbar({
         </svg>
       </button>
 
+      <ThemeToggle className={`btn h-9 w-9 px-0 text-zinc-600 ${secondary}`} />
     </div>
   );
 }

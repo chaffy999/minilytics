@@ -7,7 +7,6 @@ import { NoteIcon, NotesModal } from './ChartNotes';
 import { Avatar } from './Icons';
 import { useDash } from '../lib/context';
 import { bucketLabel, fmtDuration, fmtNumber, fmtPct } from '../lib/format';
-import { chart } from '../theme';
 
 type Metric = 'visitors' | 'revenue';
 
@@ -115,25 +114,25 @@ export function OverviewCard({
             <ComposedChart data={data.series} margin={{ top: hasNotes ? 36 : 14, right: 5, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="vis" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={chart.visitors} stopOpacity={0.35} />
-                  <stop offset="100%" stopColor={chart.visitors} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="#6366f1" stopOpacity={0.25} />
+                  <stop offset="100%" stopColor="#6366f1" stopOpacity={0.0} />
                 </linearGradient>
                 <clipPath id="ml-avatar-clip" clipPathUnits="objectBoundingBox">
                   <circle cx="0.5" cy="0.5" r="0.5" />
                 </clipPath>
               </defs>
-              <CartesianGrid vertical={false} stroke={chart.grid} strokeDasharray="4 4" />
+              <CartesianGrid vertical={false} stroke="rgb(var(--zinc-100))" strokeDasharray="3 3" />
               <XAxis
                 dataKey="bucket"
                 tickFormatter={(b) => bucketLabel(b, g)}
-                tick={{ fill: chart.tick, fontSize: 12 }}
+                tick={{ fill: 'rgb(var(--zinc-500))', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 minTickGap={28}
               />
               <YAxis
                 yAxisId="v"
-                tick={{ fill: chart.tick, fontSize: 12 }}
+                tick={{ fill: 'rgb(var(--zinc-500))', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={40}
@@ -143,7 +142,7 @@ export function OverviewCard({
               <YAxis
                 yAxisId="r"
                 orientation="right"
-                tick={{ fill: chart.tick, fontSize: 12 }}
+                tick={{ fill: 'rgb(var(--zinc-500))', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={50}
@@ -153,7 +152,7 @@ export function OverviewCard({
                 domain={[0, (max: number) => Math.max(1, Math.ceil(max * 1.6))]}
               />
               <Tooltip
-                cursor={{ fill: chart.cursor }}
+                cursor={{ fill: 'rgba(99, 102, 241, 0.04)' }}
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;
                   const d = payload[0].payload as SeriesPoint;
@@ -200,7 +199,7 @@ export function OverviewCard({
                 }}
               />
               {!hidden.revenue && (
-                <Bar yAxisId="r" dataKey="revenue" fill={chart.revenue} radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false} />
+                <Bar yAxisId="r" dataKey="revenue" fill="#10b981" radius={[3, 3, 0, 0]} maxBarSize={32} isAnimationActive={false} />
               )}
               {compare && (
                 <Line
@@ -220,11 +219,11 @@ export function OverviewCard({
                   yAxisId="v"
                   type="monotone"
                   dataKey="visitors"
-                  stroke={chart.visitorsLine}
-                  strokeWidth={2.5}
+                  stroke="#6366f1"
+                  strokeWidth={2}
                   fill="url(#vis)"
                   dot={customerDot}
-                  activeDot={{ r: 4, fill: chart.visitorsLine, stroke: chart.dotRing, strokeWidth: 2 }}
+                  activeDot={{ r: 4, fill: '#6366f1', stroke: 'rgb(var(--surface))', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               )}
