@@ -1,10 +1,10 @@
 // Personal theme (CHAFFY LABS) on top of upstream's tailwind.config.js, which stays untouched.
 // postcss.config.js points Tailwind at this file.
 import base from './tailwind.config.js';
-import { labs } from './src/dashboard/theme.ts';
 
 const { extend } = base.theme;
 const c = extend.colors;
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -21,19 +21,19 @@ export default {
         ...c,
         // text-white / bg-white follow the surface, so they read on the dark ground.
         white: 'rgb(var(--surface) / <alpha-value>)',
-        visitors: labs.visitors,
-        revenue: labs.signal,
-        red: { ...c.red, 500: '#f58a84', 600: '#ef6b63' },
-        // softer than the revenue green, so "up" deltas don't read as money
-        emerald: { ...c.emerald, 500: '#5fbf80', 600: '#7fc79a' },
-        green: { 500: labs.signal },
-        violet: { ...c.violet, 500: '#9a88e6' },
+        // Values per mode live in personal.css (:root light, .dark dark).
+        visitors: v('visitors'),
+        revenue: v('revenue'),
+        red: { ...c.red, 500: v('down'), 600: v('down-strong') },
+        emerald: { ...c.emerald, 500: v('up'), 600: v('up-strong') },
+        green: { 500: v('revenue') },
+        violet: { ...c.violet, 500: v('accent') },
         // Upstream uses indigo for visitors; the personal theme keeps visitors grey.
-        indigo: { ...c.indigo, 500: labs.visitors, 600: labs.visitorsLine },
+        indigo: { ...c.indigo, 500: v('visitors'), 600: v('visitors-line') },
       },
       boxShadow: {
-        card: '0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(242,242,240,0.02)',
-        elevated: '0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4)',
+        card: 'var(--shadow-card)',
+        elevated: 'var(--shadow-elevated)',
       },
     },
   },
