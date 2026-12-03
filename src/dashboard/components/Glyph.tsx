@@ -84,6 +84,7 @@ const PATHS = {
   ),
   message: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
   arrowUpRight: <path d="M7 17 17 7M7 7h10v10" />,
+  arrowUpDown: <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />,
   mail: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />
