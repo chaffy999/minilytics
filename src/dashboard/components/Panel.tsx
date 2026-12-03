@@ -128,8 +128,8 @@ function Bars({ rows, dim, tab, sort, limit, onPick }: { rows: BreakdownRow[]; d
               {sort === 'revenue' ? money(r.revenue, true) : fmtNumber(r.visitors)}
               {tab.filter && (
                 // Slides in on hover: the row filters the dashboard when clicked.
-                <span className="-ml-3 w-0 overflow-hidden text-zinc-400 opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:w-3 group-hover:opacity-100" aria-hidden>
-                  →
+                <span className="-ml-3 flex w-0 shrink-0 justify-end overflow-hidden text-zinc-400 opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:w-3.5 group-hover:opacity-100" aria-hidden>
+                  <Glyph name="arrowRight" size={14} className="shrink-0" />
                 </span>
               )}
             </div>
