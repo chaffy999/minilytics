@@ -231,7 +231,8 @@ export function Sites() {
  * Revenue from sites in different currencies is shown as one total in the main currency (the one most of
  * the money is in), at today's rate. Returns null for a currency whose rate isn't known (yet).
  */
-type ToMain = { main: string; convert: (amount: number, currency: string) => number | null };
+/** `ready` turns true once the rates are in (at once with a single currency), so charts draw once, converted. */
+type ToMain = { main: string; ready: boolean; convert: (amount: number, currency: string) => number | null };
 
 function useMainCurrency(sites: Site[] | null, sparks: SiteSpark[] | null): ToMain {
   const byCurrency = useMemo(() => {
@@ -246,6 +247,8 @@ function useMainCurrency(sites: Site[] | null, sparks: SiteSpark[] | null): ToMa
   const main = [...byCurrency].sort((a, b) => b[1] - a[1])[0]?.[0] ?? sites?.[0]?.currency ?? 'USD';
   const others = [...byCurrency.keys()].filter((c) => c !== main).sort().join(',');
   const [rates, setRates] = useState<Record<string, number>>({});
+  // The currencies the rates were last fetched for: until they match, conversions are pending.
+  const [ratesFor, setRatesFor] = useState('');
   useEffect(() => {
     if (!others) return;
     let alive = true;
@@ -255,7 +258,11 @@ function useMainCurrency(sites: Site[] | null, sparks: SiteSpark[] | null): ToMa
           .then((r) => [c, r.rate] as const)
           .catch(() => [c, null] as const),
       ),
-    ).then((list) => alive && setRates(Object.fromEntries(list.filter(([, r]) => r)) as Record<string, number>));
+    ).then((list) => {
+      if (!alive) return;
+      setRates(Object.fromEntries(list.filter(([, r]) => r)) as Record<string, number>);
+      setRatesFor(`${main}:${others}`);
+    });
     return () => {
       alive = false;
     };
@@ -263,13 +270,14 @@ function useMainCurrency(sites: Site[] | null, sparks: SiteSpark[] | null): ToMa
   return useMemo(
     () => ({
       main,
+      ready: !others || ratesFor === `${main}:${others}`,
       convert: (amount, currency) => {
         if (currency === main) return amount;
         const rate = rates[currency];
         return rate ? Math.round((amount / 10 ** currencyDecimals(currency)) * rate * 10 ** currencyDecimals(main)) : null;
       },
     }),
-    [main, rates],
+    [main, rates, others, ratesFor],
   );
 }
 
@@ -296,11 +304,19 @@ function Revenue({ parts, toMain }: { parts?: { currency: string; amount: number
 
 /** Every site added together, revenue in the main currency. */
 function AllSitesCard({ sites, sparks, toMain }: { sites: Site[]; sparks: SiteSpark[] | null; toMain: ToMain }) {
-  const currency = new Map(sites.map((s) => [s.id, s.currency]));
-  const series = sparks?.[0]?.series.map((_, i) => ({
-    visitors: sparks.reduce((n, s) => n + s.series[i].visitors, 0),
-    revenue: sparks.reduce((n, s) => n + (toMain.convert(s.series[i].revenue, currency.get(s.id) ?? 'USD') ?? 0), 0),
-  }));
+  const currency = useMemo(() => new Map(sites.map((s) => [s.id, s.currency])), [sites]);
+  // Computed once per data change: a new array on every render would restart the chart's animation, and
+  // waiting for the rates keeps it from drawing unconverted and then jumping to the converted amounts.
+  const series = useMemo(
+    () =>
+      toMain.ready
+        ? sparks?.[0]?.series.map((_, i) => ({
+            visitors: sparks.reduce((n, s) => n + s.series[i].visitors, 0),
+            revenue: sparks.reduce((n, s) => n + (toMain.convert(s.series[i].revenue, currency.get(s.id) ?? 'USD') ?? 0), 0),
+          }))
+        : undefined,
+    [sparks, toMain, currency],
+  );
   const online = sparks?.reduce((n, s) => n + s.online, 0) ?? 0;
   return (
     <div className="ml-rise card p-4 shadow-none">
