@@ -73,7 +73,7 @@ export function OverviewCard({
   const points = data?.series.length ?? 0;
   const narrow = useNarrow();
   // Smaller avatars on a phone, where 30 days share ~330px.
-  const customerDot = useMemo(() => makeCustomerDot(narrow ? 14 : points > 45 ? 18 : 24, openVisitor), [narrow, points, openVisitor]);
+  const customerDot = useMemo(() => makeCustomerDot(narrow ? 16 : points > 45 ? 18 : 24, openVisitor), [narrow, points, openVisitor]);
   const hasNotes = !!data?.series.some((p) => p.notes.length);
   const [hidden, setHidden] = usePref<Record<Metric, boolean>>('ml_chart_hidden', { visitors: false, revenue: false });
   const c = data?.current;
@@ -349,9 +349,6 @@ function makeCustomerDot(size: number, onOpen: (visitorId: string) => void) {
     const p = persona(first.id);
     const r = size / 2;
     const extra = payload.customerCount - 1;
-    // On a phone the avatars would pile up: a plain dot marks the day, the tooltip still lists who paid.
-    if (size <= 14)
-      return <circle key={`cd-${index}`} cx={cx} cy={cy} r={3.5} fill="#10b981" stroke="rgb(var(--surface))" strokeWidth={1.5} />;
     return (
       <g
         key={`cd-${index}`}
@@ -364,8 +361,8 @@ function makeCustomerDot(size: number, onOpen: (visitorId: string) => void) {
         <image href={p.avatar} x={-r} y={-r} width={size} height={size} clipPath="url(#ml-avatar-clip)" />
         {extra > 0 && (
           <g transform={`translate(${r * 0.85}, ${-r * 0.85})`}>
-            <circle r={8} fill="rgb(var(--zinc-900))" stroke="rgb(var(--surface))" strokeWidth={1.5} />
-            <text textAnchor="middle" dy="0.35em" fontSize={extra > 9 ? 7 : 8} fontWeight={700} fill="rgb(var(--paper))">
+            <circle r={size < 18 ? 6.5 : 8} fill="rgb(var(--zinc-900))" stroke="rgb(var(--surface))" strokeWidth={1.5} />
+            <text textAnchor="middle" dy="0.35em" fontSize={size < 18 ? (extra > 9 ? 6 : 7) : extra > 9 ? 7 : 8} fontWeight={700} fill="rgb(var(--paper))">
               +{extra > 99 ? '99' : extra}
             </text>
           </g>

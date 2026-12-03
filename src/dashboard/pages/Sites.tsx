@@ -125,7 +125,8 @@ export function Sites() {
         </Dropdown>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-end justify-between gap-3 sm:mt-12">
+      {/* The refresh button stays beside the sentence, at the top on a phone (where the sentence wraps), at the bottom otherwise. */}
+      <div className="mt-8 flex items-start justify-between gap-3 sm:mt-12 sm:items-end">
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
             {greeting()}
@@ -167,7 +168,7 @@ export function Sites() {
           </div>
         </div>
         <RefreshButton
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 max-sm:hidden"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 shrink-0"
           onClick={() => setReloadKey((k) => k + 1)}
           loading={loading}
           title="Refresh (also every minute)"

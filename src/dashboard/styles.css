@@ -38,6 +38,8 @@ html, body { background: rgb(var(--paper)); color: rgb(var(--ink)); }
    so the dashboard doesn't read as zoomed out (much of it is set in text-xs). */
 html { font-size: 17px; }
 @media (max-width: 639px) { html { font-size: 18px; } }
+/* iOS zooms into any field under 16px when it gets focus: keep fields at 16px on touch screens. */
+@media (pointer: coarse) { input, select, textarea, .input { font-size: 16px; } }
 body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum' 1; -webkit-font-smoothing: antialiased; }
 
 @layer components {
