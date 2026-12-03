@@ -199,8 +199,8 @@ export function Sites() {
                 <div className="min-w-0 flex-1 truncate text-base font-semibold text-zinc-900">{s.name}</div>
                 {!!spark?.online && <Online n={spark.online} />}
                 {/* Slides in on hover: the card opens the site's dashboard. */}
-                <span className="-ml-3 w-0 overflow-hidden text-zinc-400 opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:w-3 group-hover:opacity-100" aria-hidden>
-                  →
+                <span className="-ml-3 flex w-0 shrink-0 justify-end overflow-hidden text-zinc-400 opacity-0 transition-all duration-200 group-hover:ml-0 group-hover:w-4 group-hover:opacity-100" aria-hidden>
+                  <Glyph name="arrowRight" size={16} className="shrink-0" />
                 </span>
               </div>
               <Sparkline series={spark?.series} />
