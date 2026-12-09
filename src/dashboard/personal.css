@@ -78,3 +78,6 @@ svg path[stroke='#e07b5f'] { stroke: rgb(var(--revenue)); }
 .recharts-cartesian-grid line { stroke: rgb(var(--chart-grid)); stroke-dasharray: 4 4; }
 .recharts-cartesian-axis-tick-value { fill: rgb(var(--chart-tick)); font-size: 0.75rem; }
 .recharts-tooltip-cursor { fill: rgb(var(--chart-cursor) / 0.04); }
+
+/* Switches (public dashboard): the knob is bg-white, which follows the surface here; keep it light on the dark ground. */
+.dark [role='switch'] > .bg-white { background-color: rgb(var(--ink)); }

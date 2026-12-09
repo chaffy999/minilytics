@@ -1,13 +1,14 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { navigate, useMe } from '../App';
 import { BackButton } from '../components/BackButton';
+import { ChangePasswordForm } from '../components/ChangePassword';
 import { ConnectAI } from '../components/ConnectAI';
 import { Glyph, type GlyphName } from '../components/Glyph';
 import { Notifications } from '../components/NotificationsModal';
 import { api, greetName, type Site } from '../lib/api';
 import { setMotion, useMotion } from '../lib/motion';
 import { usePref } from '../lib/prefs';
-import { setTheme, useTheme } from '../lib/theme';
+import { setTheme, useThemePref } from '../lib/theme';
 import { useApi } from '../lib/useApi';
 
 // The account page: what concerns the owner rather than one website. The profile is stored on the server
@@ -18,6 +19,8 @@ const SECTIONS: { id: string; label: string; glyph: GlyphName }[] = [
   { id: 'notifications', label: 'Notifications', glyph: 'bell' },
   { id: 'ai', label: 'AI assistants', glyph: 'sparkles' },
   { id: 'preferences', label: 'Preferences', glyph: 'sliders' },
+  // Self-hosted only: hosted accounts sign in with Google.
+  { id: 'password', label: 'Password', glyph: 'lock' },
 ];
 
 const PERIODS = [
@@ -38,7 +41,7 @@ export function Account() {
   const [connecting, setConnecting] = useState(false);
   const [period, setPeriod] = usePref('ml_sites_period', '30d');
   const motion = useMotion();
-  const dark = useTheme() === 'dark';
+  const themePref = useThemePref();
 
   async function saveName(e: FormEvent) {
     e.preventDefault();
@@ -75,7 +78,7 @@ export function Account() {
       <div className="mt-8 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-10">
         {/* Section links: a sticky column on wide screens, a scrolling row on phones. */}
         <nav className="-mx-4 mb-6 flex gap-1 overflow-x-auto px-4 lg:sticky lg:top-8 lg:mx-0 lg:mb-0 lg:flex-col lg:self-start lg:px-0">
-          {SECTIONS.map((s) => (
+          {SECTIONS.filter((s) => s.id !== 'password' || !me.hosted).map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
@@ -132,8 +135,8 @@ export function Account() {
             </Row>
             <Row label="Theme">
               <div className="tabs">
-                {(['light', 'dark'] as const).map((t) => (
-                  <button key={t} className={`tab capitalize ${(t === 'dark') === dark ? 'tab-active' : ''}`} onClick={() => setTheme(t)}>
+                {(['light', 'dark', 'system'] as const).map((t) => (
+                  <button key={t} className={`tab capitalize ${t === themePref ? 'tab-active' : ''}`} onClick={() => setTheme(t)}>
                     {t}
                   </button>
                 ))}
@@ -149,6 +152,12 @@ export function Account() {
               </select>
             </Row>
           </Section>
+
+          {!me.hosted && (
+            <Section id="password" title="Password" desc="Change the dashboard sign-in password. Every device is signed out, this one too.">
+              <ChangePasswordForm />
+            </Section>
+          )}
 
           <div className="flex items-center justify-between rounded-[20px] border border-zinc-200 px-5 py-4">
             <div>

@@ -65,10 +65,13 @@
         document.head.appendChild(ml);
       }
     </script>
-    <!-- Paint the right ground before the styles load (personal theme: dark unless light was picked). -->
+    <!-- Paint the right ground before the styles load (personal theme: dark unless light or system was picked). -->
     <style>html { background: #f6f7f5; } html.dark { background: #0e0f0e; }</style>
     <script>
-      try { if (JSON.parse(localStorage.getItem('ml_theme') || '"dark"') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      try {
+        var t = JSON.parse(localStorage.getItem('ml_theme') || '"dark"');
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
     </script>
   </head>
   <body>
