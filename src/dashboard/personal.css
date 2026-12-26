@@ -74,6 +74,12 @@ svg path[stroke='#e07b5f'] { stroke: rgb(var(--revenue)); }
 /* Revenue bars: green signal instead of emerald (#10b981). */
 .recharts-rectangle[fill='#10b981'], circle[fill='#10b981'] { fill: rgb(var(--revenue)); }
 
+/* Websites page sparklines (components/Sparkline.tsx, plain SVG): same colours. */
+.ml-spark stop { stop-color: rgb(var(--visitors)); }
+.ml-spark stop:first-child { stop-opacity: 0.35; }
+.ml-spark path[stroke='#6366f1'] { stroke: rgb(var(--visitors)); }
+.ml-spark rect[fill='#10b981'] { fill: rgb(var(--revenue)); }
+
 /* Grid, axis ticks and hover cursor. */
 .recharts-cartesian-grid line { stroke: rgb(var(--chart-grid)); stroke-dasharray: 4 4; }
 .recharts-cartesian-axis-tick-value { fill: rgb(var(--chart-tick)); font-size: 0.75rem; }
